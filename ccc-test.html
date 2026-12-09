@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCC प्रैक्टिस टेस्ट</title>
+<meta name="claude:search" content="Hindi and English CCC computer course practice test for phones. Twenty random multiple choice questions on computer basics, MS Office, internet and digital payments, with a timer, instant feedback, final score and a review of wrong answers. Similar to a CCC mock test.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f5;--card:#fff;--tx:#222;--mu:#6b6b6b;--ac:#b4570f;--bd:#e5dfd6;--ok:#2e8b57;--no:#c0392b;--okb:#e6f4ec;--nob:#fbe9e7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#232019;--tx:#f1ece4;--mu:#a69f94;--ac:#f0a35e;--bd:#3a352c;--ok:#4fbf80;--no:#ff6b5a;--okb:#16301f;--nob:#3a1e1a}}
+:root[data-theme="dark"]{--bg:#171513;--card:#232019;--tx:#f1ece4;--mu:#a69f94;--ac:#f0a35e;--bd:#3a352c;--ok:#4fbf80;--no:#ff6b5a;--okb:#16301f;--nob:#3a1e1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0 8px;text-align:center}
+.bar{display:flex;justify-content:space-between;font-size:14px;color:var(--mu);margin-bottom:6px}
+.bar b{color:var(--ac)}
+.pg{height:6px;background:var(--bd);border-radius:3px;margin-bottom:14px;overflow:hidden}
+#pb{height:100%;width:0;background:var(--ac);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;font-size:18px;font-weight:600;margin-bottom:12px}
+.op{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:13px 14px;margin-bottom:9px;color:var(--tx);font-size:16px;font-family:inherit;cursor:pointer}
+.op.ok{border-color:var(--ok);background:var(--okb)}
+.op.no{border-color:var(--no);background:var(--nob)}
+#fb{min-height:24px;font-weight:700;margin:6px 0}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:16px;font-weight:700;font-family:inherit;margin-top:4px}
+.hide{display:none}
+.c{text-align:center}
+.big{font-size:48px;font-weight:800;color:var(--ac)}
+.rv{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;text-align:left}
+.rv span{color:var(--ok);font-weight:700}
+.mu{color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>💻 CCC प्रैक्टिस टेस्ट</h1>
+<div id="intro" class="c">
+<p>कंप्यूटर की बुनियादी बातें, MS Office, इंटरनेट और डिजिटल पेमेंट के <b>20 सवाल</b>, <b>15 मिनट</b> में।</p>
+<button class="btn" id="go" type="button">टेस्ट शुरू करें</button>
+<p class="mu">यह अभ्यास के लिए है। असली CCC परीक्षा के सवाल इससे अलग होते हैं।</p>
+</div>
+<div id="game" class="hide">
+<div class="bar"><div>सवाल <b id="n">1</b>/20</div><div>⏱ <b id="t">15:00</b></div><div>सही <b id="s">0</b></div></div>
+<div class="pg"><div id="pb"></div></div>
+<div class="q" id="q"></div>
+<div id="o"></div>
+<div id="fb"></div>
+<button class="btn hide" id="nx" type="button">अगला</button>
+</div>
+<div id="end" class="hide c">
+<div class="big" id="fs"></div><p id="fm"></p>
+<div id="rv"></div>
+<button class="btn" id="re" type="button">दोबारा टेस्ट दें</button>
+</div>
+</main>
+<script>
+var Q=[
+["CPU का पूरा नाम क्या है?","Central Processing Unit",["Central Program Unit","Computer Power Unit","Control Processing Unit"]],
+["RAM का पूरा नाम क्या है?","Random Access Memory",["Read Access Memory","Run Active Memory","Rapid Action Memory"]],
+["ROM का पूरा नाम क्या है?","Read Only Memory",["Random Only Memory","Read Online Memory","Run Only Memory"]],
+["Copy करने का शॉर्टकट कौन-सा है?","Ctrl + C",["Ctrl + V","Ctrl + X","Ctrl + P"]],
+["Paste करने का शॉर्टकट कौन-सा है?","Ctrl + V",["Ctrl + C","Ctrl + Z","Ctrl + S"]],
+["Undo करने का शॉर्टकट कौन-सा है?","Ctrl + Z",["Ctrl + Y","Ctrl + U","Ctrl + A"]],
+["फ़ाइल Save करने का शॉर्टकट कौन-सा है?","Ctrl + S",["Ctrl + P","Ctrl + N","Ctrl + O"]],
+["MS Word फ़ाइल का सामान्य एक्सटेंशन क्या है?",".docx",[".xlsx",".pptx",".pdf"]],
+["MS Excel फ़ाइल का सामान्य एक्सटेंशन क्या है?",".xlsx",[".docx",".pptx",".txt"]],
+["MS PowerPoint फ़ाइल का सामान्य एक्सटेंशन क्या है?",".pptx",[".docx",".xlsx",".jpg"]],
+["Excel में फ़ॉर्मूला किस चिह्न से शुरू होता है?","=",["@","#","$"]],
+["Excel में कई cells का जोड़ निकालने का function कौन-सा है?","SUM",["ADD","TOTAL","PLUS"]],
+["Excel में पहले कॉलम की पहली cell का नाम क्या होता है?","A1",["1A","AA","A0"]],
+["WWW का पूरा नाम क्या है?","World Wide Web",["World Web Window","Wide World Web","Web World Wide"]],
+["URL का पूरा नाम क्या है?","Uniform Resource Locator",["Universal Resource Link","Uniform Reference Locator","United Resource Line"]],
+["Email में CC का मतलब क्या है?","Carbon Copy",["Computer Copy","Common Copy","Control Copy"]],
+["डेटा की सबसे छोटी इकाई क्या है?","Bit",["Byte","Kilobyte","Nibble list"]],
+["1 Byte में कितने bits होते हैं?","8",["4","16","2"]],
+["1 KB कितने bytes के बराबर होता है?","1024",["1000 bits","512","100"]],
+["इनमें से Input device कौन-सा है?","Keyboard",["Monitor","Printer","Speaker"]],
+["इनमें से Output device कौन-सा है?","Printer",["Keyboard","Mouse","Scanner"]],
+["इनमें से Operating System कौन-सा है?","Windows",["MS Word","Google Chrome","MS Excel"]],
+["UPI का पूरा नाम क्या है?","Unified Payments Interface",["United Payment Index","Universal Pay Internet","Unified Posting Interface"]],
+["PDF का पूरा नाम क्या है?","Portable Document Format",["Printed Document File","Public Data Format","Portable Data File"]],
+["Windows में डिलीट की गई फ़ाइल सामान्यतः कहाँ जाती है?","Recycle Bin",["My Computer","Desktop","Downloads"]],
+["MS Word में टेक्स्ट को Bold करने का शॉर्टकट कौन-सा है?","Ctrl + B",["Ctrl + I","Ctrl + U","Ctrl + L"]],
+["HTTP का पूरा नाम क्या है?","Hyper Text Transfer Protocol",["High Text Transfer Program","Hyper Tool Transfer Protocol","Hyper Text Transmission Page"]],
+["DigiLocker किस काम आता है?","दस्तावेज़ ऑनलाइन सुरक्षित रखने के लिए",["वीडियो एडिट करने के लिए","गेम खेलने के लिए","फ़ोन चार्ज करने के लिए"]]];
+var T=20,TL=900;
+var $=function(i){return document.getElementById(i)};
+var ord,idx,score,locked,wrong,left,tk;
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
+function start(){ord=sh(Q.map(function(_,i){return i})).slice(0,T);idx=0;score=0;wrong=[];left=TL;
+$("intro").className="hide";$("end").className="hide";$("game").className="";$("t").textContent=fmt(left);
+clearInterval(tk);tk=setInterval(function(){left--;$("t").textContent=fmt(Math.max(left,0));if(left<=0)fin()},1000);show()}
+function show(){
+locked=false;var q=Q[ord[idx]];$("n").textContent=idx+1;$("s").textContent=score;$("fb").textContent="";$("nx").className="btn hide";
+$("pb").style.width=(idx/T*100)+"%";$("q").textContent=q[0];
+var d=$("o");d.innerHTML="";
+sh([q[1]].concat(q[2])).forEach(function(t){var b=document.createElement("button");b.type="button";b.className="op";b.textContent=t;b.onclick=function(){pick(b,t,q)};d.appendChild(b)})}
+function pick(b,t,q){
+if(locked)return;locked=true;var c=q[1];
+if(t===c){score++;b.classList.add("ok");$("fb").style.color="var(--ok)";$("fb").textContent="✅ सही जवाब!"}
+else{wrong.push(q);b.classList.add("no");[].forEach.call($("o").children,function(x){if(x.textContent===c)x.classList.add("ok")});$("fb").style.color="var(--no)";$("fb").textContent="❌ गलत। सही जवाब: "+c}
+$("s").textContent=score;$("nx").textContent=idx==T-1?"नतीजा देखें":"अगला";$("nx").className="btn"}
+$("nx").onclick=function(){if(idx==T-1)fin();else{idx++;show()}};
+function fin(){clearInterval(tk);$("game").className="hide";$("end").className="c";
+$("fs").textContent=score+" / "+T;
+$("fm").textContent=score>=14?"🎉 शानदार तैयारी! (70% से ऊपर)":score>=10?"👍 अच्छा, थोड़ी और प्रैक्टिस करें":"🙂 कोई बात नहीं, दोबारा अभ्यास करें";
+var r=$("rv");r.innerHTML="";
+if(wrong.length){var h=document.createElement("p");h.textContent="जो गलत हुए (सही जवाब के साथ):";h.className="mu";r.appendChild(h);
+wrong.forEach(function(q){var d=document.createElement("div");d.className="rv";d.appendChild(document.createTextNode(q[0]+" → "));var s=document.createElement("span");s.textContent=q[1];d.appendChild(s);r.appendChild(d)})}}
+$("go").onclick=start;$("re").onclick=start;
+</script>
+</body>
+</html>
